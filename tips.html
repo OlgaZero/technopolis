@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Технополис: мир технологий — Советы новичку</title>
+    
+    <!-- Иконка сайта (Favicon) на вкладке браузера -->
+    <link rel="shortcut icon" href="./logo.png?v=2" type="image/png">
+    <link rel="icon" href="./logo.png?v=2" type="image/png" sizes="32x32">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" crossorigin="anonymous">
+    <style>
+        .hero-banner {
+            background: linear-gradient(135deg, var(--bs-blue-900) 0%, var(--bs-indigo-900) 100%);
+            border-radius: var(--bs-radius-8);
+        }
+
+        .navbar-logo {
+            width: 32px;
+            height: 32px;
+            object-fit: contain;
+            background-color: var(--bs-white);
+            border-radius: var(--bs-radius-4);
+            padding: 2px;
+        }
+
+        .checklist-item {
+            cursor: pointer;
+            transition: background-color 0.15s ease;
+        }
+
+        .checklist-item:has(.check:checked) .checklist-text {
+            text-decoration: line-through;
+            opacity: 0.65;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Навигационная панель: закреплена сверху (sticky-top), выровнена влево (me-auto) -->
+    <nav class="navbar md:navbar-expand bg-1 sticky-top" data-bs-theme="dark">
+        <div class="container-fluid">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+                <img src="logo.png" alt="Логотип" class="navbar-logo">
+                <span>Технополис</span>
+            </a>
+            <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarDrawer"
+                aria-controls="navbarDrawer" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon" aria-hidden="true"></span>
+            </button>
+            <dialog class="drawer drawer-end" tabindex="-1" id="navbarDrawer" aria-labelledby="navbarDrawerLabel">
+                <div class="drawer-header">
+                    <h5 class="drawer-title" id="navbarDrawerLabel">Меню</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
+                </div>
+                <div class="drawer-body mb-2 md:mb-0">
+                    <ul class="nav navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">Главная</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="directions.html">Направления обучения</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="projects.html">Проекты ребят</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="tips.html">Советы новичку</a>
+                        </li>
+                    </ul>
+                </div>
+            </dialog>
+        </div>
+    </nav>
+
+    <!-- Заголовок раздела -->
+    <header class="container mt-5">
+        <div class="hero-banner p-6 md:p-8 text-center fg-white shadow-lg">
+            <p class="fg-white fw-semibold mb-2">МАОУ ДО «Технополис»</p>
+            <h1 class="fs-3xl fw-bold mb-3">Советы новичку</h1>
+            <p class="fs-md mx-auto mb-0" style="max-width: 650px; opacity: 0.9;">
+                Впервые приходишь в «Технополис»? Собрали главные подсказки, которые помогут быстро освоиться в
+                лабораториях и собрать свой первый проект.
+            </p>
+        </div>
+    </header>
+
+    <!-- Основной контент -->
+    <main class="container my-8">
+        <!-- Раздел 1: 4 шага для успешного старта (Stepper из Bootstrap 6) -->
+        <section class="mb-8">
+            <h2 class="text-center fw-semibold mb-2">Твой путь в «Технополисе»</h2>
+            <p class="text-center fg-2 mb-6">Всего четыре шага от первой идеи до защиты собственного изобретения</p>
+
+            <div class="p-6 bg-1 rounded-7 border">
+                <ol class="stepper md:stepper-horizontal w-100">
+                    <li class="stepper-item active">
+                        <div>
+                            <div class="fw-bold">Выбери лабораторию</div>
+                            <p class="fg-2 fs-sm mb-0">Изучи направления и найди то, что зажигает именно тебя.</p>
+                        </div>
+                    </li>
+                    <li class="stepper-item active">
+                        <div>
+                            <div class="fw-bold">Приди на пробное занятие</div>
+                            <p class="fg-2 fs-sm mb-0">Познакомься с наставником и попробуй оборудование в деле.</p>
+                        </div>
+                    </li>
+                    <li class="stepper-item active">
+                        <div>
+                            <div class="fw-bold">Собери команду</div>
+                            <p class="fg-2 fs-sm mb-0">Объединись с ребятами для работы над общим проектом.</p>
+                        </div>
+                    </li>
+                    <li class="stepper-item active">
+                        <div>
+                            <div class="fw-bold">Защити проект</div>
+                            <p class="fg-2 fs-sm mb-0">Представь разработку на фестивале или хакатоне центра.</p>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Раздел 2: Интерактивный чек-лист + Частые вопросы (Accordion) -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Левая колонка: Чек-лист перед занятием -->
+            <div class="lg:g-col-5">
+                <div class="card h-100">
+                    <div class="card-header">
+                        <h3 class="fs-lg fw-bold mb-0">Чек-лист перед первым занятием</h3>
+                    </div>
+                    <div class="card-body">
+                        <p class="fg-2 fs-sm mb-3">Отметь пункты, чтобы ничего не забыть перед походом в центр:</p>
+                        <div class="list-group">
+                            <label class="list-group-item checklist-item d-flex align-items-center gap-3">
+                                <input class="check" type="checkbox">
+                                <span class="checklist-text">Взять сменную обувь (обязательно для всех
+                                    лабораторий)</span>
+                            </label>
+                            <label class="list-group-item checklist-item d-flex align-items-center gap-3">
+                                <input class="check" type="checkbox">
+                                <span class="checklist-text">Захватить блокнот и ручку для эскизов и схем</span>
+                            </label>
+                            <label class="list-group-item checklist-item d-flex align-items-center gap-3">
+                                <input class="check" type="checkbox">
+                                <span class="checklist-text">Взять флешку для сохранения проектов и 3D-моделей</span>
+                            </label>
+                            <label class="list-group-item checklist-item d-flex align-items-center gap-3">
+                                <input class="check" type="checkbox">
+                                <span class="checklist-text">Не бояться задавать вопросы наставнику</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Правая колонка: Частые вопросы (Нативный аккордеон Bootstrap 6 на <details>) -->
+            <div class="lg:g-col-7">
+                <h3 class="fs-xl fw-bold mb-4">Частые вопросы новичков</h3>
+                <div class="accordion accordion-gap" id="faqAccordion">
+                    <details class="accordion-item" open>
+                        <summary class="accordion-header fw-semibold">
+                            <span>Нужен ли опыт программирования или сборки роботов?</span>
+                            <span class="ms-auto">▾</span>
+                        </summary>
+                        <div class="accordion-body fg-2">
+                            Нет, опыт не требуется! Все программы разделены на уровни: от стартового (для тех, кто
+                            впервые открывает редактор кода или держит отвёртку) до продвинутого проектного уровня.
+                        </div>
+                    </details>
+
+                    <details class="accordion-item">
+                        <summary class="accordion-header fw-semibold">
+                            <span>Нужно ли приносить свой ноутбук или инструменты?</span>
+                            <span class="ms-auto">▾</span>
+                        </summary>
+                        <div class="accordion-body fg-2">
+                            Все кабинеты и лаборатории «Технополиса» полностью оснащены современными компьютерами,
+                            наборами электроники, паяльными станциями, камерами и 3D-принтерами. Приносить свою технику
+                            не нужно.
+                        </div>
+                    </details>
+
+                    <details class="accordion-item">
+                        <summary class="accordion-header fw-semibold">
+                            <span>Можно ли попробовать несколько направлений сразу?</span>
+                            <span class="ms-auto">▾</span>
+                        </summary>
+                        <div class="accordion-body fg-2">
+                            Да, ты можешь записаться на два разных направления (например, совмещать программирование и
+                            3D-моделирование), если их расписание не пересекается.
+                        </div>
+                    </details>
+
+                    <details class="accordion-item">
+                        <summary class="accordion-header fw-semibold">
+                            <span>Что делать, если идея проекта кажется слишком сложной?</span>
+                            <span class="ms-auto">▾</span>
+                        </summary>
+                        <div class="accordion-body fg-2">
+                            Разбей большую задачу на маленькие этапы вместе с педагогом. Начни с простого работающего
+                            прототипа, а затем постепенно добавляй новые функции.
+                        </div>
+                    </details>
+
+                    <details class="accordion-item">
+                        <summary class="accordion-header fw-semibold">
+                            <span>Готов выбрать своё направление?</span>
+                            <span class="ms-auto">▾</span>
+                        </summary>
+                        <div class="accordion-body fg-2">
+                            Посмотри полный список лабораторий или вдохновись работами учеников центра.
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- Блок перехода к направлениям и проектам с одинаковыми кнопками -->
+        <section class="p-6 bg-1 rounded-7 border mt-8 text-center md:text-start">
+            <div class="d-flex flex-column md:flex-row justify-content-between align-items-center gap-4">
+                <div>
+                    <h2 class="fs-2xl fw-bold mb-2">Готов выбрать своё направление?</h2>
+                    <p class="fg-2 mb-0">
+                        Посмотри полный список лабораторий или вдохновись работами учеников центра.
+                    </p>
+                </div>
+                <div class="d-flex flex-wrap justify-content-center gap-3 flex-shrink-0">
+                    <a href="directions.html" class="btn-solid theme-primary btn-lg">Выбрать направление</a>
+                    <a href="projects.html" class="btn-solid theme-primary btn-lg">Смотреть проекты ребят</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+    <!-- Подвал сайта (Footer) -->
+    <footer class="bg-1 border-top py-6 mt-auto">
+        <div class="container d-flex flex-column md:flex-row justify-content-between align-items-center gap-3">
+            <div class="fg-2 fs-sm">
+                © 2026 МАОУ ДО «Технополис». Интерактивный путеводитель.
+            </div>
+            <div class="d-flex gap-4 fs-sm">
+                <a href="index.html" class="text-decoration-none fg-2">Главная</a>
+                <a href="directions.html" class="text-decoration-none fg-2">Направления</a>
+                <a href="projects.html" class="text-decoration-none fg-2">Проекты</a>
+                <a href="tips.html" class="text-decoration-none fg-2">Новичкам</a>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-1a/pXj49ZQ1aHEmrJ+gMw1otqoVsYwlEnlD8mIfY2TV03r20Y0CN7uqx1tQogjPL"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>
